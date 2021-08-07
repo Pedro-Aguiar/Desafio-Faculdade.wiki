@@ -1,0 +1,237 @@
+public class Estudante{ 
+  
+    private String codigo;
+    private String nome;
+    private String dataDeNascimento;
+    private String email;
+    private String senha;
+    private Cidade cidade;
+    
+   
+    public Estudante(String codigo, String nome, String dataDeNasciemento, String email, String senha, Cidade cidade){
+            this.codigo = codigo;
+            this.nome = nome;
+            this.dataDeNascimento = dataDeNascimento;
+            this.email = email;
+            this.senha = senha;
+            this.cidade = cidade;
+            this.cidade.adicionaNovoEstudante();
+}
+      
+    public String getCodigo(){
+         return this.codigo;   
+}
+    
+    public String getNome(){
+         return this.nome;   
+}
+    
+    public String getdataDeNascimento(){
+         return this.dataDeNascimento;
+}
+    
+    public String getEmail(){
+         return this.email;   
+}
+    
+    public String getSenha(){
+         return this.senha;   
+}
+    
+    public Cidade getCidade(){
+         return this.cidade;   
+}
+      
+    public void setCodigo(String codigo){
+        this.codigo = codigo;
+}
+    
+    public void setNome(String nome){
+        this.nome = nome;
+}
+    
+    public void setDataDeNascimento(String dataDeNascimento){
+        this.dataDeNascimento = dataDeNascimento;
+}
+    
+    public void setEmail(String email){
+        this.email = email;
+}
+    
+    public void setSenha(String senha){
+        this.senha = senha;
+}
+    
+    public void setCidade(Cidade cidade){
+        this.cidade = cidade;
+}
+      
+    public void exibeDados(){
+            System.out.println("---Dados---");
+            System.out.println("");
+            System.out.println("");
+            System.out.println("Seu Código:" + codigo);
+            System.out.println("");
+            System.out.println("");
+            System.out.println("Seu Nome:" + nome);
+            System.out.println("");
+            System.out.println("");
+            System.out.println("Sua Data De Nascimento:" + dataDeNascimento);
+            System.out.println("");
+            System.out.println("");
+            System.out.println("Seu Email:" + email);
+            System.out.println("");
+            System.out.println("");
+            System.out.println("Sua Senha:" + senha);
+            System.out.println("");
+            System.out.println("");
+            System.out.println("Dados da Cidade:"); cidade.exibeDados(); 
+}
+} //fim da classe
+
+
+public class Cidade{  
+   
+    private int codigo;
+    private String descricao;
+    private String uf;
+    private int quantidadeDeEstudantes;
+   
+    public Cidade(int codigo, String descricao, String uf){
+        this.codigo = codigo;
+        this.descricao = descricao;
+        this.uf = uf;
+}
+   
+    public int getCodigo(){
+            return this.codigo;
+}
+        
+    public String getDescricao(){
+            return this.descricao;   
+}
+        
+    public String getUf(){
+            return this.uf;  
+}
+    
+    public void setDescricao(String descricao){
+            this.descricao = descricao;
+}
+        
+    public void setUf(String uf){
+            this.uf = uf;   
+}
+  
+    public void adicionaNovoEstudante(){
+            quantidadeDeEstudantes = quantidadeDeEstudantes + 1;
+}
+    
+    public void exibeDados(){
+            System.out.println("---Dados---");
+            System.out.println("");
+            System.out.println("");
+            System.out.println("Código:" + codigo);
+            System.out.println("");
+            System.out.println("");
+            System.out.println("Descrição:" + descricao);
+            System.out.println("");
+            System.out.println("");
+            System.out.println("UF:" + uf);
+            System.out.println("");
+            System.out.println("");
+            System.out.println("Quantidade de Estudadentes:" + quantidadeDeEstudantes);
+}
+} //fim da classe
+
+
+public class TesteFun4Study{
+    public static void main(String[]args){
+         Teclado te = new Teclado();
+         String pessoa;
+            int opcao;
+            int contC = 0;
+            int contE = 0;
+            int maisCidade;
+            int maisEstudante;
+            int alteraAtributo;
+            boolean senhaAlterada = true;
+            Estudante e;
+            Cidade c;
+        System.out.println("--Faça um login--");
+        System.out.println("Digite seu nome para continuar ou 0 para sair:");
+        pessoa = te.leString("Digite seu nome:");
+        System.out.println("Bem-vindo" + pessoa); 
+        do{
+            System.out.println("Cadastre as informações da Cidade");
+            Cidade ci = new Cidade(te.leInt("infome o código:"),te.leString("informe a descrição:"),te.leString("informe o UF:"));
+            do{
+                System.out.println("Cadastre as informações do Estudante");
+                Estudante es = new Estudante(te.leString("informe seu código:"), te.leString("informe seu nome:"), te.leString("informe sua data de nascimento:"), te.leString("informe seu e-mail:"), te.leString("informe sua senha:"), ci);
+                contE++;
+                System.out.println("Informações do Estudante");
+                es.exibeDados();
+                System.out.println("***Atenção***");
+                alteraAtributo = te.leInt("Deseja alterar algum atributo? 1 para SIM 0 para NAO");
+                if(alteraAtributo == 1){
+                    System.out.println("Altere as informações");
+                    System.out.println("1-Código");
+                    System.out.println("2-Nome");
+                    System.out.println("3-Data de Nascimento");
+                    System.out.println("4-Email");
+                    System.out.println("5-Senha");
+                    opcao = te.leInt("Digite o numero que corresponde a informção que você quer mudar:");
+                    switch(opcao){
+                        case 1:
+                        es.setCodigo(te.leString("novo código:"));
+                            break;
+                        case 2:
+                        es.setNome(te.leString("novo nome:"));
+                            break;
+                        case 3:
+                        es.setDataDeNascimento(te.leString("nova data de nascimento:"));
+                            break;
+                        case 4:
+                        es.setEmail(te.leString("novo email:"));
+                            break;
+                        case 5:
+                        while(senhaAlterada){
+                            String senhaAntiga = te.leString("Digite A Sua Senha Antiga:");
+                            if(senhaAntiga.equals(es.getSenha())){
+                                String SenhaNova = te.leString("Digite A nova senha:");
+                                String SenhaNovaRepeticao = te.leString("Repita sua nova senha:");
+    
+                                if(SenhaNova.equals(SenhaNovaRepeticao)){
+                                    es.setSenha(SenhaNova);
+                                    System.out.println("Senha Alterada Com Sucesso");
+                                    senhaAlterada = false;
+                                }
+                            }else{
+                                System.out.println("Senha incorreta");
+                            }
+                        }
+                            break;
+                        
+                        default:
+                        System.out.println("\nInformação invalida.\nDigite outra vez.\n");
+                    }
+                    System.out.println("Novas informações do Estudante ");
+                    es.exibeDados();
+                    senhaAlterada = true;
+                }
+                System.out.println("Deseja criar um novo estudante?");
+                maisEstudante = te.leInt("Digite 1 para Sim ou 0 para não");
+                System.out.println("Numero de estudantes criados:" + contE);
+            }while(maisEstudante != 0 && contE <4); // Obriga a criação de no minimo 4 estudantes
+            
+            System.out.println("Deseja criar uma nova cidade?");
+            maisCidade = te.leInt("Digite 1 para Sim ou 0 para não");
+            contC++;
+            System.out.println("Numero de cidades criadas:" + contC);
+            System.out.println("");
+            ci.exibeDados();
+        }while(maisCidade != 0);
+    
+    }
+}
+
